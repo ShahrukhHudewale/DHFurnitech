@@ -1,0 +1,369 @@
+// FurnitureFactorySite.jsx
+// Single-file React component for a conversion-focused furniture manufacturing website.
+// Tailwind CSS assumed to be configured in the project.
+// Uses framer-motion, lucide-react icons. Replace placeholders and wire backend endpoints.
+
+import React from "react";
+import { motion } from "framer-motion";
+import { Phone, Mail, MessageCircle, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
+
+const PRODUCTS = [
+  {
+    id: 1,
+    name: "Classic 3-Seater Sofa",
+    category: "Sofas",
+    desc: "Solid wood frame, premium cushions, custom upholstery.",
+    img: "/assets/sofa-3.jpg",
+    features: ["Solid Teak Frame", "5-year warranty", "Custom fabric"],
+  },
+  {
+    id: 2,
+    name: "Dining Table 6-Seater",
+    category: "Dining",
+    desc: "Solid wood dining table with durable finish.",
+    img: "/assets/dining-6.jpg",
+    features: ["Kiln-dried wood", "Water-resistant finish"],
+  },
+  {
+    id: 3,
+    name: "Queen Size Bed",
+    category: "Beds",
+    desc: "Sturdy bed with slatted support and storage options.",
+    img: "/assets/bed-queen.jpg",
+    features: ["Storage option", "Orthopaedic slats"],
+  },
+  {
+    id: 4,
+    name: "Modular Office Workstation",
+    category: "Office",
+    desc: "Flexible layouts for teams, cable management included.",
+    img: "/assets/office-station.jpg",
+    features: ["Modular", "Cable management"],
+  },
+];
+
+export default function FurnitureFactorySite() {
+  return (
+    <div className="min-h-screen bg-white text-gray-900 antialiased">
+      <Header />
+      <main className="max-w-7xl mx-auto px-6 py-12">
+        <Hero />
+        <TrustedStrip />
+        <Categories />
+        <Products />
+        <FactoryTour />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+      <WhatsAppFloating />
+    </div>
+  );
+}
+
+function Header() {
+  return (
+    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm">
+      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <div className="w-12 h-12 bg-gradient-to-br from-amber-200 to-amber-400 rounded-md flex items-center justify-center font-bold text-xl">FF</div>
+          <div>
+            <h1 className="text-lg font-semibold">FurniFactory</h1>
+            <p className="text-xs text-gray-500">Manufacturer • Custom • Bulk</p>
+          </div>
+        </div>
+
+        <nav className="hidden md:flex items-center gap-6 text-sm">
+          <a href="#products" className="hover:text-amber-600">Products</a>
+          <a href="#factory" className="hover:text-amber-600">Factory Tour</a>
+          <a href="#about" className="hover:text-amber-600">About</a>
+          <a href="#contact" className="hover:text-amber-600">Contact</a>
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <a href="tel:+911234567890" className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-amber-200">
+            <Phone size={16} /> <span className="text-sm">+91 12345 67890</span>
+          </a>
+          <a href="#contact" className="hidden md:inline-block bg-amber-500 text-white px-4 py-2 rounded-md shadow">Get Quote</a>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-10">
+      <div>
+        <motion.h2 initial={{ x: -40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.6 }} className="text-3xl md:text-4xl font-extrabold leading-tight">
+          Premium Furniture <span className="text-amber-600">Direct From Manufacturer</span>
+        </motion.h2>
+        <p className="mt-4 text-gray-600">Custom designs • Bulk orders • PAN India delivery • Factory-grade quality at competitive prices.</p>
+
+        <div className="mt-6 flex flex-col sm:flex-row gap-3">
+          <a href="#contact" className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-amber-600 text-white font-medium">Get a Quote</a>
+          <a href="https://wa.me/911234567890" className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-gray-200">WhatsApp Us</a>
+        </div>
+
+        <div className="mt-8 grid grid-cols-2 gap-3 text-sm text-gray-700">
+          <div className="p-3 bg-neutral-50 rounded">In-house manufacturing</div>
+          <div className="p-3 bg-neutral-50 rounded">10+ Years experience</div>
+          <div className="p-3 bg-neutral-50 rounded">Large-scale capacity</div>
+          <div className="p-3 bg-neutral-50 rounded">Custom projects & OEM</div>
+        </div>
+      </div>
+
+      <div className="relative">
+        <div className="rounded-xl overflow-hidden shadow-lg">
+          <img src="/assets/hero-factory.jpg" alt="factory hero" className="w-full h-72 object-cover" />
+        </div>
+        <div className="absolute -bottom-6 left-6 bg-white p-4 rounded-lg shadow-lg w-60">
+          <p className="text-xs text-gray-500">Featured project</p>
+          <h3 className="text-sm font-semibold">Luxury Hotel Furnishings</h3>
+          <p className="text-xs text-gray-500">500+ rooms supplied across India</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TrustedStrip() {
+  return (
+    <div className="my-8 bg-amber-50 py-4 rounded-md">
+      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <p className="text-sm text-gray-700">Trusted by builders, hotels & interior designers across India.</p>
+        <div className="flex items-center gap-4 opacity-80">
+          <img src="/assets/logo1.png" alt="client" className="h-8" />
+          <img src="/assets/logo2.png" alt="client" className="h-8" />
+          <img src="/assets/logo3.png" alt="client" className="h-8" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Categories() {
+  const cats = ["Sofas", "Dining", "Beds", "Office", "Custom Projects"];
+  return (
+    <section className="mt-6">
+      <h3 className="text-xl font-semibold">Categories</h3>
+      <div className="mt-4 grid grid-cols-2 md:grid-cols-5 gap-4">
+        {cats.map((c) => (
+          <div key={c} className="p-4 border rounded-lg text-center text-sm">{c}</div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Products() {
+  return (
+    <section id="products" className="mt-10">
+      <div className="flex items-center justify-between">
+        <h3 className="text-2xl font-bold">Our Products</h3>
+        <a href="#contact" className="text-sm text-amber-600">Request a bulk quote</a>
+      </div>
+
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {PRODUCTS.map((p) => (
+          <article key={p.id} className="border rounded-lg overflow-hidden shadow-sm">
+            <img src={p.img} alt={p.name} className="w-full h-44 object-cover" />
+            <div className="p-4">
+              <h4 className="font-semibold">{p.name}</h4>
+              <p className="text-sm text-gray-600 mt-1">{p.desc}</p>
+              <ul className="mt-3 text-xs text-gray-700 space-y-1">
+                {p.features.map((f, i) => (
+                  <li key={i}>• {f}</li>
+                ))}
+              </ul>
+              <div className="mt-4 flex items-center gap-2">
+                <a href="#contact" className="text-sm px-3 py-2 rounded bg-amber-600 text-white">Request Price</a>
+                <a href="/assets/catalogue.pdf" className="text-sm px-3 py-2 rounded border">Download Spec</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FactoryTour() {
+  return (
+    <section id="factory" className="mt-14">
+      <h3 className="text-2xl font-bold">Factory Tour</h3>
+      <p className="text-gray-600 mt-2">See our production floor, machinery, and quality checks.</p>
+
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="rounded overflow-hidden shadow">
+          <img src="/assets/machinery.jpg" alt="machinery" className="w-full h-48 object-cover" />
+          <div className="p-3">
+            <h4 className="font-semibold">Precision Machinery</h4>
+            <p className="text-sm text-gray-600">CNC cutting, edge banding & automated sanding.</p>
+          </div>
+        </div>
+        <div className="rounded overflow-hidden shadow">
+          <img src="/assets/carpentry.jpg" alt="carpentry" className="w-full h-48 object-cover" />
+          <div className="p-3">
+            <h4 className="font-semibold">Skilled Craftsmen</h4>
+            <p className="text-sm text-gray-600">Hand-finishing and assembly carried out by experienced carpenters.</p>
+          </div>
+        </div>
+        <div className="rounded overflow-hidden shadow">
+          <img src="/assets/quality-check.jpg" alt="quality" className="w-full h-48 object-cover" />
+          <div className="p-3">
+            <h4 className="font-semibold">Quality Assurance</h4>
+            <p className="text-sm text-gray-600">Multiple QC checkpoints before dispatch.</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-6">
+        <a href="#contact" className="px-4 py-2 rounded bg-amber-600 text-white">Book a Factory Visit</a>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h3 className="text-2xl font-bold">About Us</h3>
+        <p className="text-gray-600 mt-2">Family-run factory with 10+ years of experience in custom and bulk furniture manufacturing. We specialize in hotel, corporate, and residential contracts with end-to-end services — design, prototyping, production and delivery.</p>
+
+        <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+          <li>• PAN India delivery</li>
+          <li>• Customisation and OEM</li>
+          <li>• 5-year manufacturing warranty</li>
+          <li>• Raw material traceability</li>
+        </ul>
+      </div>
+
+      <div className="rounded-lg overflow-hidden shadow">
+        <img src="/assets/founder.jpg" alt="founder" className="w-full h-64 object-cover" />
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+
+    // Replace with your API endpoint for lead capture or CRM integration
+    try {
+      await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(f),
+      });
+      alert('Thank you! We have received your enquiry.');
+      e.target.reset();
+    } catch (err) {
+      console.error(err);
+      alert('Sorry, something went wrong. Please WhatsApp us.');
+    }
+  };
+
+  return (
+    <section id="contact" className="mt-14">
+      <h3 className="text-2xl font-bold">Contact & Enquiries</h3>
+      <p className="text-gray-600 mt-2">Send us details on product, quantity and timeline. We respond quickly for bulk orders.</p>
+
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="text-sm">Name*</label>
+            <input required name="name" className="w-full mt-1 p-3 border rounded" />
+          </div>
+          <div>
+            <label className="text-sm">Phone*</label>
+            <input required name="phone" className="w-full mt-1 p-3 border rounded" />
+          </div>
+          <div>
+            <label className="text-sm">Email</label>
+            <input name="email" className="w-full mt-1 p-3 border rounded" />
+          </div>
+          <div>
+            <label className="text-sm">Product / Project*</label>
+            <input required name="product" className="w-full mt-1 p-3 border rounded" placeholder="Sofas / Hotel Furnishings / Custom" />
+          </div>
+          <div>
+            <label className="text-sm">Quantity / Timeline</label>
+            <input name="quantity" className="w-full mt-1 p-3 border rounded" />
+          </div>
+          <div>
+            <label className="text-sm">Message</label>
+            <textarea name="message" rows={4} className="w-full mt-1 p-3 border rounded" />
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button type="submit" className="px-4 py-3 rounded bg-amber-600 text-white">Send Enquiry</button>
+            <a href="/assets/catalogue.pdf" className="px-4 py-3 rounded border">Download Catalogue</a>
+          </div>
+        </form>
+
+        <div className="space-y-4">
+          <div className="p-4 border rounded">
+            <h4 className="font-semibold">Head Office</h4>
+            <p className="text-sm text-gray-600">123 Industrial Estate, Pune, Maharashtra — 411001</p>
+            <p className="text-sm mt-2 flex items-center gap-2"><Phone size={14} /> +91 12345 67890</p>
+            <p className="text-sm flex items-center gap-2"><Mail size={14} /> sales@furnifactory.example</p>
+          </div>
+
+          <div className="p-4 border rounded">
+            <h4 className="font-semibold">Business Hours</h4>
+            <p className="text-sm text-gray-600">Mon – Sat: 9:00 AM – 6:00 PM</p>
+            <p className="text-sm text-gray-600">Sun: Closed</p>
+          </div>
+
+          <div className="p-4 border rounded">
+            <h4 className="font-semibold">Follow Us</h4>
+            <div className="flex items-center gap-3 mt-3">
+              <a aria-label="facebook"><Facebook size={18} /></a>
+              <a aria-label="instagram"><Instagram size={18} /></a>
+              <a aria-label="linkedin"><Linkedin size={18} /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="bg-neutral-50 mt-16 py-8">
+      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start gap-6">
+        <div>
+          <h4 className="font-bold">FurniFactory</h4>
+          <p className="text-sm text-gray-600 mt-2">Manufacturer of premium furniture — custom & bulk orders.</p>
+        </div>
+        <div className="text-sm text-gray-600">© {new Date().getFullYear()} FurniFactory. All rights reserved.</div>
+      </div>
+    </footer>
+  );
+}
+
+function WhatsAppFloating() {
+  return (
+    <a href="https://wa.me/911234567890" target="_blank" rel="noreferrer" className="fixed bottom-6 right-6 bg-emerald-500 text-white p-3 rounded-full shadow-lg flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-message-circle"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7A8.38 8.38 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z"></path></svg>
+      <span className="text-sm">WhatsApp</span>
+    </a>
+  );
+}
+
+/*
+  Deployment & Next steps (replace placeholders):
+  - Add Tailwind CSS to project.
+  - Install framer-motion and lucide-react: `npm i framer-motion lucide-react`
+  - Replace /assets/* images with high-resolution product & factory photos.
+  - Create /api/leads endpoint to save leads to your CRM or Google Sheets.
+  - Hook up WhatsApp Business API or Twilio for richer automation.
+  - Compress images and enable Cloud CDN for fast load times.
+  - Add meta tags, structured data (JSON-LD) and sitemap for SEO.
+  - Add Pixel and Google Analytics for conversion tracking. 
+*/
